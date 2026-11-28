@@ -1,0 +1,128 @@
+/* ============================================================
+   login.css - itsura ng login at register (split screen + sfumato transition)
+   ============================================================ */
+
+.login-split {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: 100vh; min-height: 100dvh; background: #fff;
+}
+
+/* ----- Kaliwa: litrato na may mahabang sfumato / smoky edge fade ----- */
+.login-art {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 32px 40px 60px; color: #fff; text-align: center; overflow: hidden;
+  background-color: var(--v900);
+  background-image:
+    radial-gradient(ellipse at center, rgba(46, 16, 101, .66) 0%, rgba(46, 16, 101, .22) 48%, rgba(46, 16, 101, 0) 74%),
+    linear-gradient(160deg, rgba(76, 29, 149, .82) 0%, rgba(109, 40, 217, .44) 52%, rgba(31, 27, 46, .78) 100%),
+    url(../assets/images/calauan-plaza.jpg);
+  background-size: cover; background-position: center 40%; background-repeat: no-repeat;
+}
+.login-art::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to right,
+    rgba(245, 243, 255, 0) 0%,
+    rgba(245, 243, 255, .08) 22%,
+    rgba(237, 233, 254, .26) 44%,
+    rgba(245, 243, 255, .56) 66%,
+    rgba(255, 255, 255, .86) 84%,
+    #fff 100%
+  );
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .25) 35%, rgba(0, 0, 0, .72) 68%, #000 92%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .25) 35%, rgba(0, 0, 0, .72) 68%, #000 92%);
+}
+.art-center {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; max-width: 100%;
+  text-shadow: 0 2px 16px rgba(31, 27, 46, .58);
+}
+.art-center .logos { gap: 12px; margin-bottom: 18px }
+.art-center .logos img { height: 54px; filter: drop-shadow(0 6px 14px rgba(31, 27, 46, .35)) }
+.art-center h1 { font-size: clamp(32px, 4vw, 56px); font-weight: 800; letter-spacing: 4px; line-height: 1.1 }
+.art-line { display: block; width: 56px; height: 4px; border-radius: 2px; background: #fff; opacity: .85; margin: 18px 0 16px }
+.art-center p { font-size: 14px; line-height: 1.7; color: var(--v100) }
+.art-center .place {
+  margin-top: 12px; font-weight: 600; color: #fff; letter-spacing: 2px;
+  text-transform: uppercase; font-size: 12px;
+}
+.art-foot {
+  position: absolute; z-index: 2;
+  left: 0; right: 0; bottom: 22px; text-align: center; font-size: 12px;
+  letter-spacing: .5px; color: rgba(255, 255, 255, .90); text-shadow: 0 1px 10px rgba(31, 27, 46, .65);
+}
+
+/* ----- Kanan: form ----- */
+.login-panel {
+  display: flex; overflow-y: auto; padding: 24px;
+  background: radial-gradient(circle at 100% 0, var(--v100) 0, rgba(237, 233, 254, 0) 38%), #fff;
+}
+.login-card { margin: auto; width: 100%; max-width: 400px; animation: rise .35s ease }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--v100); color: var(--v700);
+  font-weight: 600; font-size: 12px; padding: 6px 12px; border-radius: 999px; margin-bottom: 12px;
+}
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--v600) }
+.login-card h2 { font-size: 26px; font-weight: 700 }
+.login-card label.f { margin-top: 12px }
+.login-card .input { padding: 12px 14px }
+.demo {
+  margin-top: 16px; padding: 12px; background: var(--v50); border: 1.5px dashed var(--v400);
+  border-radius: 12px; font-size: 12px; color: var(--gray);
+}
+.demo .opts { margin-top: 8px }
+.demo button {
+  border: 1.5px solid var(--v200); background: #fff; color: var(--v700); font-weight: 600;
+  font-size: 12px; border-radius: 999px; padding: 7px 12px; cursor: pointer; transition: all .15s;
+}
+.demo button:hover { border-color: var(--v600); background: var(--v50) }
+.foot { text-align: center; color: var(--gray); font-size: 11px; margin-top: 14px }
+.otp-row { display: flex; gap: 8px; align-items: stretch; margin-top: 6px }
+.otp-row .input { margin-top: 0; flex: 1; min-width: 0 }
+.demo-otp-box {
+  margin-top: 10px; padding: 10px 12px; background: var(--ok-bg); color: var(--ok);
+  border-radius: 10px; font-size: 12px; font-weight: 500;
+}
+.demo-otp-box code {
+  font-weight: 700; font-size: 13px; background: #fff; padding: 2px 6px; border-radius: 6px;
+}
+
+/* ----- Maliit na screen (phone / tablet) ----- */
+@media (max-width: 900px) {
+  .login-split { display: flex; flex-direction: column; min-height: 100vh }
+  .login-art { min-height: auto; padding: 26px 20px 72px }
+  .login-art::after {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 112px;
+    background: linear-gradient(
+      to bottom,
+      rgba(245, 243, 255, 0) 0%,
+      rgba(237, 233, 254, .18) 28%,
+      rgba(245, 243, 255, .52) 58%,
+      rgba(255, 255, 255, .86) 80%,
+      #fff 100%
+    );
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .3) 35%, rgba(0, 0, 0, .75) 70%, #000 92%);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .3) 35%, rgba(0, 0, 0, .75) 70%, #000 92%);
+  }
+  .art-center .logos { margin-bottom: 10px }
+  .art-center .logos img { height: 42px }
+  .art-center h1 { font-size: 28px; letter-spacing: 2px }
+  .art-line { margin: 10px 0 }
+  .art-center p { font-size: 13px }
+  .art-foot { position: relative; left: auto; right: auto; bottom: auto; margin-top: 14px }
+  .login-panel { overflow: visible; padding: 14px 16px 32px }
+}

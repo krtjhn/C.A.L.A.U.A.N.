@@ -1,0 +1,92 @@
+/* ============================================================
+   base.css
+   Mga kulay (violet), font, at pangunahing setup.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-500.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-600.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-700.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-800.woff2) format('woff2');
+}
+
+:root {
+  --v950: #2E1065;
+  --v900: #4C1D95;
+  --v800: #5B21B6;
+  --v700: #6D28D9;
+  --v600: #7C3AED;
+  --v400: #A78BFA;
+  --v200: #DDD6FE;
+  --v100: #EDE9FE;
+  --v50: #F5F3FF;
+  --ink: #1F1B2E;
+  --gray: #6B6785;
+  --white: #fff;
+  --ok: #15803D;
+  --ok-bg: #DCFCE7;
+  --warn: #B45309;
+  --warn-bg: #FEF3C7;
+  --bad: #B91C1C;
+  --grad: linear-gradient(135deg, #4C1D95 0%, #6D28D9 55%, #7C3AED 100%);
+  --shadow: 0 4px 16px rgba(76, 29, 149, .09);
+  --shadow-lg: 0 14px 44px rgba(76, 29, 149, .26);
+}
+
+* { box-sizing: border-box }
+html, body { margin: 0 }
+body {
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: #EEEAF8;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit }
+h1, h2, h3, p { margin: 0 }
+.muted { color: var(--gray) }
+.small { font-size: 12px }
+.bold { font-weight: 700 }
+
+/* Mahinang pagpasok ng bawat screen */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px) }
+  to { opacity: 1; transform: none }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(.96) }
+  to { opacity: 1; transform: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important }
+}
