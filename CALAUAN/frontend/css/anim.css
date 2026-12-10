@@ -1,0 +1,71 @@
+/* ===== Animations (makinis, hindi nakakahilo). Patay kapag "reduce motion" ang setting ng device ===== */
+@property --v{syntax:'<number>';inherits:false;initial-value:0}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes popin{from{opacity:0;transform:scale(.6) rotate(-50deg)}to{opacity:1;transform:none}}
+@keyframes ring{from{--v:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes iconpop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes roll{from{transform:translateX(-18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes spinin{from{transform:rotate(-120deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes slidein{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+
+/* Pag-lipat ng screen: sunod-sunod na lumilitaw ang mga bahagi */
+.view>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.view>*:nth-child(2){animation-delay:.06s}.view>*:nth-child(3){animation-delay:.12s}.view>*:nth-child(4){animation-delay:.18s}
+.view>*:nth-child(5){animation-delay:.24s}.view>*:nth-child(6){animation-delay:.30s}.view>*:nth-child(n+7){animation-delay:.34s}
+.stats>.stat{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}.stats>.stat:nth-child(2){animation-delay:.1s}.stats>.stat:nth-child(3){animation-delay:.18s}.stats>.stat:nth-child(4){animation-delay:.26s}
+.grid2>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.grid2>*:nth-child(2){animation-delay:.12s}
+tbody tr{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+tbody tr:nth-child(2){animation-delay:.04s}tbody tr:nth-child(3){animation-delay:.08s}tbody tr:nth-child(4){animation-delay:.12s}tbody tr:nth-child(5){animation-delay:.16s}tbody tr:nth-child(6){animation-delay:.2s}tbody tr:nth-child(n+7){animation-delay:.24s}
+.lr{animation:slidein .45s cubic-bezier(.2,.7,.2,1) both}.lr:nth-child(3){animation-delay:.05s}.lr:nth-child(4){animation-delay:.1s}.lr:nth-child(5){animation-delay:.15s}.lr:nth-child(6){animation-delay:.2s}
+.week .day{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.week .day:nth-child(2){animation-delay:.05s}.week .day:nth-child(3){animation-delay:.1s}.week .day:nth-child(4){animation-delay:.15s}.week .day:nth-child(5){animation-delay:.2s}.week .day:nth-child(6){animation-delay:.25s}.week .day:nth-child(7){animation-delay:.3s}
+.ring,.hero-ring{animation:ring 1.2s cubic-bezier(.2,.7,.2,1) .15s both}
+.progress i{transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) .2s both}
+.donut{animation:popin .9s cubic-bezier(.2,.8,.2,1) .15s both}
+
+.nav button.on svg{animation:iconpop .45s}
+.theme-btn .sun,.theme-btn .moon{animation:spinin .55s cubic-bezier(.2,.8,.2,1)}
+.toast{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+
+/* Hover / pindot */
+.card,.panel,.stat,.lr,.role,.fchip,.opt span,.icon-btn,.day{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .2s,background-color .25s,color .2s}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(50,25,110,.16)}.panel:hover{box-shadow:0 14px 36px rgba(50,25,110,.12)}}
+.btn:not(.ghost):not(.danger):not(.plain){position:relative;overflow:hidden}
+.btn:not(.ghost):not(.danger):not(.plain):after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
+@media(hover:hover){.btn:not(.ghost):not(.danger):not(.plain):hover:after{transform:translateX(130%);transition:transform .8s ease}}
+.side .nv{transition:background-color .2s,transform .2s}.side .nv:hover{transform:translateX(3px)}
+.side .nv svg.ic,.nav svg.ic{transition:transform .25s}.side .nv:hover svg.ic{transform:scale(1.15)}
+
+/* Login */
+.lg-card>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.lg-card>*:nth-child(2){animation-delay:.05s}.lg-card>*:nth-child(3){animation-delay:.1s}.lg-card>*:nth-child(4){animation-delay:.15s}.lg-card>*:nth-child(5){animation-delay:.2s}.lg-card>*:nth-child(6){animation-delay:.25s}.lg-card>*:nth-child(n+7){animation-delay:.3s}
+.lg-card .role{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}.lg-card .role:nth-child(2){animation-delay:.07s}.lg-card .role:nth-child(3){animation-delay:.14s}
+.pic-center .logos{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.acro .lt{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.acro .lt:nth-child(1){animation-delay:.1s}.acro .lt:nth-child(2){animation-delay:.17s}.acro .lt:nth-child(3){animation-delay:.24s}.acro .lt:nth-child(4){animation-delay:.31s}.acro .lt:nth-child(5){animation-delay:.38s}.acro .lt:nth-child(6){animation-delay:.45s}.acro .lt:nth-child(7){animation-delay:.52s}
+.about{animation:rise .8s cubic-bezier(.2,.7,.2,1) .6s both}.pic-bottom{animation:rise .8s cubic-bezier(.2,.7,.2,1) .8s both}
+
+/* Walang ulit na animation kapag nagre-refresh lang ng laman */
+body.quiet .view,body.quiet .view *,.still,.still *{animation:none!important}
+/* Smooth na pagpalit ng light/dark */
+html.theming *,html.theming *:before,html.theming *:after{transition:background-color .45s,color .45s,border-color .45s,fill .45s,stroke .45s,box-shadow .45s!important}
+
+/* ===== WOW layer: gumagalaw na kalsada, aurora, glow ===== */
+@keyframes aurora{0%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}100%{background-position:0 0,0% 50%}}
+.dash-hero,.hdr{background-size:auto,240% 240%;animation:aurora 16s ease-in-out infinite}
+/* Glow na sumusunod sa pointer */
+.card,.panel,.stat{position:relative}
+@media(hover:hover){.stat:hover{transform:translateY(-4px) rotateX(2deg);box-shadow:0 22px 40px -14px var(--p-ring)}}
+.hero-ring{box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 60px rgba(167,139,250,.55)}
+.dash-hero h2,.hdr h1{background:linear-gradient(90deg,#fff,#E4D9FF,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:200% center}}
+.nav button.on .pill{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 14px var(--p-ring)}50%{box-shadow:0 8px 24px rgba(168,120,255,.75)}}
+.view>.card:first-child,.view>.panel:first-child{animation-name:rise}
+
+
+.nav button{white-space:nowrap;font-size:10.5px}
+.nav button{font-size:10px;letter-spacing:-.1px;padding-left:0;padding-right:0}.nav button span:not(.pill){white-space:nowrap}
+@media(max-width:360px){.nav button{font-size:9.5px}}
