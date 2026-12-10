@@ -1,0 +1,129 @@
+/* ===== Login: kaliwa = litrato + pangalan ng system, kanan = hiwalay na login ng bawat role ===== */
+.lg{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden;background:var(--surface)}
+.lg-pic{position:relative;color:#fff;background:#240C5E url(../images/calauan-plaza.jpg) center/cover;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 70px 38px 40px;border-radius:0 160px 160px 0 / 0 50% 50% 0;z-index:3;box-shadow:24px 0 60px rgba(36,12,94,.25)}
+.lg-pic:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(36,12,94,.55) 0%,rgba(52,22,130,.5) 45%,rgba(24,8,64,.94) 100%)}
+.lg-pic>*{position:relative;z-index:1}
+.pic-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.pic-center .logos{display:flex;align-items:center;justify-content:center;gap:12px}
+.pic-center .logos img{height:44px;width:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.pic-center .logos .seal{background:#fff;border-radius:50%;padding:1px}
+.pic-center h1.acro{margin:8px 0 0}
+.lg-mobhead h1{margin:0;font-size:30px;font-weight:800;letter-spacing:3px;line-height:1.1}
+.lg-mobhead h1 i{font-style:normal;color:#CDBBFF}
+.acro{margin:8px 0 0;display:flex;justify-content:center;gap:clamp(8px,1.3vw,18px);letter-spacing:0;font-size:inherit}
+.acro .lt{display:flex;flex-direction:column;align-items:center;gap:3px}
+.acro b{font-size:clamp(30px,3.5vw,52px);font-weight:800;line-height:1;color:#fff;text-shadow:0 6px 24px rgba(20,5,60,.6)}
+.acro b i{font-style:normal;color:#CDBBFF;font-weight:700;margin-left:1px}
+.acro small{font-size:clamp(9.5px,.9vw,12.5px);font-weight:500;color:#E3D8FF;letter-spacing:.2px;white-space:nowrap;text-shadow:0 2px 10px rgba(20,5,60,.6)}
+.acro small u{text-decoration:none;opacity:.7}
+.pic-bottom .where{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:1px;margin-bottom:8px;color:#D8C8FF}
+.pic-bottom h2{font-size:clamp(13px,1.5vw,22px);font-weight:700;line-height:1.3;white-space:nowrap}
+.pic-bottom p{margin:8px auto 0;max-width:520px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.82)}
+
+.lg-form{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:18px 40px 18px 100px;margin-left:-70px;background:var(--surface);overflow:clip}
+.lg-form:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--p-strong),var(--p),#B79CFF)}
+.lg-form>*:not(.orbs):not(.lg-tools){position:relative;z-index:1}
+.lg-tools{position:absolute;top:14px;right:18px;z-index:2;display:flex;align-items:center;gap:8px}
+.lg-mobhead{display:none;text-align:center;margin-bottom:12px}
+.lg-card{width:100%;max-width:410px}
+
+/* Role chooser */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.role{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 6px 9px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);cursor:pointer;font-weight:600;font-size:12.5px;transition:.2s;position:relative}
+.role svg.ic{width:26px;height:26px}
+.role:hover{border-color:var(--p);color:var(--p-text);transform:translateY(-2px)}
+.role.on{background:linear-gradient(145deg,var(--p-strong),var(--p));border-color:transparent;color:#fff;box-shadow:0 10px 22px var(--p-ring)}
+.role.on svg.ic{color:#fff}
+.role.on:after{content:"";position:absolute;bottom:-6px;left:50%;width:12px;height:12px;background:var(--p);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+
+.lg-card h3{font-size:23px;font-weight:800;text-align:left;letter-spacing:-.2px;margin-top:6px}
+.lg-card .sub{text-align:left;color:var(--muted);font-size:12.5px;margin:3px 0 4px}
+.lg-card label.f{margin-top:11px}.lg-card .input{padding-top:11px;padding-bottom:11px}
+.lg-card .btn{margin-top:14px;padding:13px}
+.lg-foot{margin-top:14px;font-size:11px;color:var(--muted);text-align:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2 .iw .input{padding-left:38px;padding-right:12px}.g2 .iw>svg.ic{left:11px}.g2 .iw .eye{right:2px}
+.fl{text-align:right;margin-top:8px;font-size:12px}.fl.center{text-align:center}
+.linkbtn{background:none;border:0;padding:2px;color:var(--p-text);font-weight:700;font-size:12px;cursor:pointer}.linkbtn:hover{text-decoration:underline}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11.5px;margin:14px 0 10px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.gbtn{display:flex;justify-content:center;min-height:40px}
+.gfake{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:13.5px;cursor:pointer;color:var(--ink);transition:.15s}
+.gfake:hover{border-color:var(--p);background:var(--p-soft)}
+
+@media(max-width:860px){
+  .lg{grid-template-columns:1fr;height:auto;min-height:100vh;overflow:visible}
+  .lg-pic{display:none}
+  .lg-form{margin-left:0}
+  .lg-form{padding:56px 22px 30px;min-height:100vh;min-height:100dvh;margin-left:0;justify-content:flex-start}
+  .lg-mobhead{flex:none;border-radius:0 0 38px 38px}.lg-card{margin-block:auto}
+  .lg-mobhead{display:block;position:relative;width:calc(100% + 44px);margin:-56px -22px 18px;padding:64px 22px 38px;border-radius:0 0 38px 38px;color:#fff;overflow:hidden;background:#240C5E url(../images/calauan-plaza.jpg) center 35%/cover;box-shadow:0 18px 36px -18px rgba(50,25,110,.55)}
+  .lg-mobhead:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,12,94,.5),rgba(40,14,104,.62) 55%,rgba(24,8,64,.9))}
+  .lg-mobhead>*{position:relative}
+  .lg-mobhead .logos{display:flex;justify-content:center;gap:10px;margin-bottom:8px}.lg-mobhead .logos img{height:44px}.lg-mobhead .logos .seal{background:#fff;border-radius:50%;padding:1px}
+  .lg-mobhead h1{font-size:32px;color:#fff;text-shadow:0 4px 18px rgba(20,5,60,.6)}
+  .lg-mobhead h1 i{color:#CDBBFF;-webkit-text-fill-color:#CDBBFF}
+  .lg-mobhead small{display:block;margin-top:6px;font-size:11.5px;color:#E3D8FF;line-height:1.5}
+  .lg-mobhead .tag{display:block;margin-top:10px;font-size:13px;font-weight:700}
+  .lg-tools .theme-btn{color:#fff;filter:drop-shadow(0 2px 6px rgba(20,5,60,.6))}
+  .lg-tools{top:14px;right:14px}
+  .lg-mobhead:after{content:"";position:absolute;inset:0;pointer-events:none}
+}
+@media(max-height:700px) and (min-width:861px){
+  .pic-center{gap:4px}
+  .lg-card h3{font-size:21px}.role{padding:8px 6px 7px}.lg-card label.f{margin-top:8px}.or{margin:10px 0 8px}.lg-card .btn{margin-top:10px}
+}
+
+/* Lumulutang na kulay sa likod ng form (mabagal at malambot) */
+.lg-form .orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.lg-form .orb{position:absolute;border-radius:50%;filter:blur(48px);pointer-events:none;z-index:0;animation:drift 16s ease-in-out infinite alternate}
+.lg-form .o1{width:320px;height:320px;right:-90px;top:-70px;background:rgba(139,92,246,.30)}
+.lg-form .o2{width:280px;height:280px;left:8%;bottom:-110px;background:rgba(236,72,153,.17);animation-duration:21s;animation-delay:-6s}
+.lg-form .o3{width:230px;height:230px;right:5%;bottom:16%;background:rgba(56,189,248,.15);animation-duration:25s;animation-delay:-12s}
+:root[data-theme=dark] .lg-form .o1{background:rgba(124,77,255,.28)}:root[data-theme=dark] .lg-form .o2{background:rgba(236,72,153,.14)}:root[data-theme=dark] .lg-form .o3{background:rgba(56,189,248,.10)}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-46px,34px) scale(1.18)}}
+.lg-foot .linkbtn{font-weight:600}
+
+/* Yellow sa kanang bahagi */
+.lg-form .o2{background:rgba(242,176,30,.28)}
+:root[data-theme=dark] .lg-form .o2{background:rgba(242,176,30,.16)}
+.lg-form:after{background:linear-gradient(90deg,var(--p-strong),var(--p),#F2B01E)}
+.about-btn{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;padding:8px 14px 8px 11px;border-radius:999px;color:#4a2f00;background:linear-gradient(135deg,#FFD25E,#F2B01E);box-shadow:0 8px 18px -8px rgba(242,176,30,.8);transition:transform .2s,box-shadow .2s}
+.about-btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -8px rgba(242,176,30,.9)}
+.about-btn svg.ic{width:16px;height:16px}
+/* About page */
+.ap{position:relative;min-height:100vh;background:var(--surface);overflow:hidden}
+.ap .orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ap .orb{position:absolute;border-radius:50%;filter:blur(60px);animation:drift 18s ease-in-out infinite alternate}
+.ap .o1{width:420px;height:420px;right:-120px;top:-100px;background:rgba(139,92,246,.28)}
+.ap .o2{width:340px;height:340px;right:6%;bottom:-120px;background:rgba(242,176,30,.26);animation-delay:-5s}
+.ap .o3{width:300px;height:300px;left:-90px;top:35%;background:rgba(56,189,248,.16);animation-delay:-9s}
+.ap-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 22px}
+.ap-main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:6px 22px 40px;text-align:center}
+.ap-main .logos{display:flex;gap:12px;justify-content:center;margin-bottom:10px}.ap-main .logos img{height:52px}.ap-main .logos .seal{background:#fff;border-radius:50%;padding:1px}
+.ap-title{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:4px;margin:6px 0 2px;background:linear-gradient(135deg,var(--p-strong),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ap-title i{font-style:normal;color:#F2B01E;-webkit-text-fill-color:#F2B01E}
+.ap-sub{color:var(--muted);font-size:13.5px;font-weight:500}
+.ap-lead{max-width:680px;margin:18px auto 24px;font-size:14.5px;line-height:1.8}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.ap-grid.three{grid-template-columns:repeat(3,1fr)}
+.ap-h{margin:26px 0 12px;font-size:16px}
+.ap-cta{margin-top:26px;min-width:220px}.ap-foot{margin-top:18px;font-size:12px;color:var(--muted)}
+.ap-main>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.ap-main>*:nth-child(n+4){animation-delay:.12s}.ap-main>*:nth-child(n+6){animation-delay:.24s}
+@media(max-width:700px){.ap-grid,.ap-grid.three{grid-template-columns:1fr}.about-btn span{display:none}}
+@media(max-width:860px){.lg-tools{top:12px}}
+/* About page: sakto sa desktop screen, walang scroll */
+@media(min-width:861px){
+  .ap{height:100vh;min-height:0;display:flex;flex-direction:column}
+  .ap-top{position:absolute;left:0;right:0;top:0;padding:14px 22px}
+  .ap-main{max-width:1080px;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding:54px 28px 18px}
+  .ap-main .logos img{height:44px}.ap-main .logos{margin-bottom:6px}
+  .ap-title{font-size:clamp(34px,4.4vw,48px);margin:2px 0 0}.ap-sub{font-size:12.5px}
+  .ap-lead{margin:12px auto 16px;font-size:13.5px;line-height:1.65}
+  .ap-grid{grid-template-columns:repeat(4,1fr);gap:10px}.ap-grid.three{grid-template-columns:repeat(3,1fr)}
+  .ap .ab{padding:11px;gap:10px}.ap .ab b{font-size:13px}.ap .ab p{font-size:12px;line-height:1.5}
+  .ap .tile{width:36px;height:36px;border-radius:12px}.ap .tile svg.ic{width:18px;height:18px}
+  .ap-h{margin:16px 0 9px;font-size:14.5px}
+  .ap-foot{margin-top:14px}
+}
+@media(min-width:861px) and (max-height:700px){
+  .ap-main{padding-top:46px;padding-bottom:10px}.ap-lead{margin:8px auto 12px;font-size:13px;line-height:1.55}.ap-main .logos img{height:38px}.ap-h{margin:12px 0 7px}.ap-foot{margin-top:10px}
+}
