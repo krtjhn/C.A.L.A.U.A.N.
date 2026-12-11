@@ -1,13 +1,37 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/src/assets/images/calauan-seal.png" />
-    <title>C.A.L.A.U.A.N. - Garbage Collection System (Prototype)</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C.A.L.A.U.A.N. - Garbage Collection System</title>
+<meta name="description" content="Community Alerts for Litter, Area Updates, And Neighborhood - Calauan, Laguna">
+<meta name="theme-color" content="#6D28D9">
+<link rel="icon" href="logos/seal.png">
+<script>
+/* Ilagay ang tamang theme bago mag-render para walang kumukurap */
+try{var t=localStorage.getItem('cal_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}
+</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/anim.css">
+<link rel="stylesheet" href="css/web.css">
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<noscript>Please enable JavaScript to use C.A.L.A.U.A.N.</noscript>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/login.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/feedback.js"></script>
+<script src="js/resident.js"></script>
+<script src="js/collector.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/fx.js"></script>
+<script>CAL.start&&CAL.start()</script>
+</body>
 </html>
